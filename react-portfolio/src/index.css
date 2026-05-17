@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-primary: #B3B4BD;
+  --color-secondary: #9333ea;
+
+  --color-bg-dark: #121212;        /* Page background */
+  --color-container-dark: #1E1E1E; /* Sidebar, cards, sections */
+  --color-border-dark: #2E2E2E;    /* Subtle dividers */
+  --color-bg-light: #ffffff;
+
+  /* Text */
+  --color-text: #000000;
+  --color-text-muted: #E5E5E5;
+
+  /* Border */
+  --color-border: #e5e7eb;
+
+  /* States */
+  --color-success: #16a34a;
+  --color-warning: #facc15;
+  --color-error: #dc2626;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    color: var(--color-text); /* light mode text */
+  }
+
+  .dark html,
+  .dark body,
+  .dark #root {
+    color: var(--color-text-muted); /* dark mode text */
+  }
+}
+
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); } /* only move half, since content is doubled */
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  animation: marquee-reverse 20s linear infinite;
+}
